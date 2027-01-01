@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a12">
+  <title>Invite Rewards — Claim your rewards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#">
+      <span class="brand-mark">✦</span>
+      <span><b>Invite Rewards</b><small>Community Reward Distributor</small></span>
+      <em>V1.0</em>
+    </a>
+    <div class="header-actions">
+      <span class="status"><i></i> Online &amp; Active</span>
+      <button class="admin-link" id="adminOpen">♙ <span>Rewards Admin</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero-split">
+      <div class="hero-copy">
+        <div class="event-pill"><span>♙</span> CODE CLAIM PLATFORM</div>
+        <h1>Claim Your<br>Rewards <span>Easily</span></h1>
+        <p>Redeem rewards for Discord Nitro, Netflix, Minecraft, Roblox and more in just a few steps.</p>
+        <div class="hero-buttons"><button class="hero-primary" id="jumpRedeem">Redeem Code <span>→</span></button><button class="hero-secondary" id="howItWorks">ⓘ &nbsp; How it Works</button></div>
+      </div>
+      <div class="hero-art" aria-label="Reward categories">
+        <div class="show-card show-discord"><b>☁</b><strong>Discord<br>NITRO</strong><span>◉</span></div>
+        <div class="show-card show-minecraft"><b>▰</b><strong>MINECRAFT</strong><span>▦</span></div>
+        <div class="show-card show-roblox"><b>◇</b><strong>ROBLOX</strong><span>▣</span></div>
+        <div class="show-card show-netflix"><img src="assets/netflix-logo.png" alt="Netflix logo"><strong>NETFLIX</strong><span>Streaming rewards</span></div>
+        <i class="spark spark-one">✦</i><i class="spark spark-two">✧</i>
+      </div>
+    </section>
+    <section class="feature-strip">
+      <div><b>ϟ</b><span><strong>Easy Claim</strong><small>Submit your reward request</small></span></div>
+      <div><b>♢</b><span><strong>Safe &amp; Secure</strong><small>Never share your password</small></span></div>
+      <div><b>▱</b><span><strong>Multiple Rewards</strong><small>Nitro, Netflix, Minecraft, Roblox</small></span></div>
+      <div><b>♙</b><span><strong>Community Rewards</strong><small>Rewards for active members</small></span></div>
+    </section>
+
+    <section class="redeem-panel" id="redeemSection">
+      <div class="redeem-heading"><span class="redeem-symbol">◇</span><b>Redeem Code</b><small>Enter your unique code below and claim your reward.</small></div>
+      <form id="redeemForm" class="redeem-form">
+        <input id="redeemCode" autocomplete="off" placeholder="IR-XXXXXX-XXXXXX" aria-label="Reward code">
+        <button type="submit">Redeem code <span>→</span></button>
+      </form>
+    </section>
+
+    <div class="section-heading"><div><span class="eyebrow">THE REWARDS STORE</span><h2>Available rewards</h2></div><span class="live-count"><i></i> Updated regularly</span></div>
+    <section class="rewards-grid" id="rewardsGrid"></section>
+
+    <section class="track-panel">
+      <div><span class="eyebrow">CLAIM TRACKER</span><h2>Already submitted a claim?</h2><p>Enter your claim ID to see its current status.</p></div>
+      <form id="trackForm" class="track-form"><input id="trackId" placeholder="e.g. IR-CLM-8F31A2" aria-label="Claim ID"><button type="submit">Track claim</button></form>
+      <div id="trackResult" class="track-result" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer><span><i class="footer-dot"></i> Invite Rewards System Status: All distribution nodes operational</span><span>© <span id="year"></span> Invite Rewards. All rights reserved.</span></footer>
+
+  <div class="modal-backdrop" id="claimModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="claimTitle">
+      <button class="close" data-close="claimModal" aria-label="Close">×</button>
+      <span class="eyebrow">REWARD REQUEST</span><h2 id="claimTitle">Claim your reward</h2><p class="modal-sub" id="claimDescription">Complete the form below to submit your request.</p>
+      <form id="claimForm" class="claim-form">
+        <input type="hidden" id="rewardId">
+        <label>Selected reward<input id="selectedReward" readonly></label>
+        <label id="codeField">Your reward code<input id="rewardCode" required maxlength="100" autocomplete="off" placeholder="e.g. IR-XXXXXX-XXXXXX"></label>
+        <label><span id="accountLabel">Your Discord username</span><input id="discordName" required maxlength="120" placeholder="username or username#0000"></label>
+        <label>Your contact email <span class="optional">(optional)</span><input id="email" type="email" maxlength="120" placeholder="you@example.com"></label>
+        <label>Required details<textarea id="details" required maxlength="500" rows="3" placeholder="Add your channel URL, game username, or other details needed for delivery."></textarea></label>
+        <div class="safety-note">We will never ask for your account password.</div>
+        <label class="check-row"><input type="checkbox" id="confirmInfo" required><span>I confirm that the information above is accurate.</span></label>
+        <button class="primary full" type="submit">Submit claim <span>→</span></button>
+        <small class="form-note">Submitting a claim does not guarantee approval. Claims are subject to eligibility and stock.</small>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="successModal" aria-hidden="true">
+    <section class="modal success-modal" role="dialog" aria-modal="true">
+      <div class="success-icon">✓</div><span class="eyebrow">CODE VALIDATED</span><h2>Validated successfully</h2>
+      <p>Your code is valid and your reward claim has been registered. Delivery is scheduled within 3 days.</p>
+      <div class="delivery-steps">
+        <div class="delivery-step active"><i>✓</i><span><b>Validated</b><small>Reward code accepted</small></span></div>
+        <div class="delivery-step active"><i>2</i><span><b>Preparing your reward</b><small>Delivery countdown has started</small></span></div>
+        <div class="delivery-step"><i>3</i><span><b>Credentials delivered</b><small>Sent once fulfilment is complete</small></span></div>
+      </div>
+      <div class="delivery-countdown"><small>ESTIMATED DELIVERY WINDOW</small><strong id="deliveryTimer">72:00:00:00</strong><small>Days : Hours : Minutes : Seconds remaining</small></div>
+      <div class="claim-code" id="newClaimId"></div>
+      <button class="primary full" id="copyClaim">Copy claim ID</button>
+      <button class="text-button" data-close="successModal">Close</button>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
+    <section class="modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <button class="close" data-close="adminModal" aria-label="Close">×</button>
+      <span class="eyebrow">SECURE CONTROL CENTER</span><h2 id="adminTitle">Invite Rewards Admin</h2>
+      <p class="modal-sub" id="adminSubtitle">Enter the administrator password to continue.</p>
+      <form id="adminLoginForm" class="claim-form">
+        <label>Admin password<input id="adminPassword" type="password" required autocomplete="current-password" placeholder="Enter admin password"></label>
+        <button class="primary full" type="submit" id="adminLoginButton">Unlock dashboard →</button>
+        <small class="form-note">The password is checked securely on the server. It is never stored in the website files.</small>
+      </form>
+      <div id="adminDashboard" hidden>
+        <div class="admin-toolbar"><span id="adminSignedIn"></span><button type="button" class="hero-secondary" id="adminLogout">Sign out</button></div>
+        <div class="admin-stats admin-stats-four">
+          <div><small>Total claims</small><b id="totalClaims">0</b></div>
+          <div><small>Pending</small><b id="pendingClaims">0</b></div>
+          <div><small>Approved</small><b id="approvedClaims">0</b></div>
+          <div><small>Available codes</small><b id="availableCodes">0</b></div>
+        </div>
+        <div class="admin-section-head"><h3>Recent claims</h3><button type="button" id="refreshAdmin">Refresh</button></div>
+        <div class="admin-claims" id="adminClaims"></div>
+        <div class="admin-code-import">
+          <h3>Import reward codes</h3>
+          <label>Reward<select id="adminReward"><option value="nitro">Discord Nitro</option><option value="netflix">Netflix Subscription</option><option value="minecraft">Minecraft Redeem Code</option><option value="roblox">Roblox Gift Card</option><option value="youtube">YouTube Subscribers</option></select></label>
+          <label>Codes (one per line)<textarea id="adminCodes" rows="5" placeholder="IR-ABCD12-EFGH34&#10;IR-JKLM56-NOPQ78"></textarea></label>
+          <button type="button" class="primary full" id="importCodes">Import codes</button>
+          <small class="form-note">Duplicate codes are ignored. Codes are stored server-side and never exposed in public page data.</small>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
